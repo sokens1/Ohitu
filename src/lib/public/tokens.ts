@@ -64,7 +64,10 @@ export const C = {
 
   // 2.6 Connexion (version claire, demandée en remplacement du thème sombre de la maquette)
   lgBg: '#FFFFFF',
-  lgPanel: '#EAF0FD',
+  lgPanel: 'linear-gradient(160deg, #1F46C8 0%, #163BB0 45%, #0B1F5C 100%)',
+  lgPanelText: 'rgba(255,255,255,.86)',
+  lgPanelText2: 'rgba(255,255,255,.66)',
+  lgPanelLine: 'rgba(255,255,255,.14)',
   lgField: '#F7F9FD',
   lgFieldBorder: '#D5DDEE',
   lgLine: '#E3E8F3',

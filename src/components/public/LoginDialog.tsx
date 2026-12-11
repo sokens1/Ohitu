@@ -33,33 +33,33 @@ const Showcase: React.FC<{ catalog: PublicElection[]; mobile: boolean }> = ({ ca
   const item = (e: PublicElection, i: number, w?: number) => (
     <div key={`${e.id}-${i}`} style={{ display: 'flex', flexDirection: 'column', gap: 8, width: w, flex: w ? 'none' : undefined }}>
       <MiniTicket election={e} />
-      <span style={{ fontSize: 12, fontWeight: 500, color: C.lgText2 }}>{miniCaption(e)}</span>
+      <span style={{ fontSize: 12, fontWeight: 500, color: C.lgPanelText }}>{miniCaption(e)}</span>
     </div>
   );
   if (mobile) {
     const row = fill(src, 4);
     return (
-      <>
-        <p style={{ margin: '0 22px 12px', fontSize: 12, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: C.lgText3 }}>Élections publiées</p>
+      <div style={{ background: C.lgPanel, borderRadius: '24px 24px 0 0', paddingTop: 20 }}>
+        <p style={{ margin: '0 22px 12px', fontSize: 12, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: C.lgPanelText2 }}>Élections publiées</p>
         <div aria-hidden="true" style={{ overflow: 'hidden', padding: '4px 0 26px', WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)', maskImage: 'linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)' }}>
           <div className="rowleft" style={{ display: 'flex', gap: 12, width: 'max-content' }}>{[...row, ...row].map((e, i) => item(e, i, 220))}</div>
         </div>
-      </>
+      </div>
     );
   }
   const a = fill(src.filter((_, i) => i % 2 === 0), 4);
   const b = fill(src.length > 1 ? src.filter((_, i) => i % 2 === 1) : src, 4);
   const logos = Array.from(new Map(catalog.filter((e) => e.orgLogo).map((e) => [e.orgLogo!, e.org])).entries());
   return (
-    <div aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', minHeight: 0, borderLeft: `1px solid ${C.lgLine}`, background: C.lgPanel }}>
+    <div aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', minHeight: 0, background: C.lgPanel }}>
       <div className="lgcols" style={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 14, padding: '0 24px', WebkitMaskImage: 'linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent)', maskImage: 'linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent)' }}>
         <div className="colup" style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingTop: 16 }}>{[...a, ...a].map((e, i) => item(e, i))}</div>
         <div className="coldown" style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingTop: 16 }}>{[...b, ...b].map((e, i) => item(e, i))}</div>
       </div>
-      <div style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', padding: '18px 24px', borderTop: `1px solid ${C.lgLine}`, background: C.lgPanel }}>
-        <span style={{ fontSize: 12.5, color: C.lgText2 }}>Élections publiées sur o'Hitu{logos.length ? ' ·' : ''}</span>
+      <div style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', padding: '18px 24px', borderTop: `1px solid ${C.lgPanelLine}`, background: 'rgba(5,11,36,.22)' }}>
+        <span style={{ fontSize: 12.5, color: C.lgPanelText }}>Élections publiées sur o'Hitu{logos.length ? ' ·' : ''}</span>
         {logos.map(([src2, name]) => (
-          <span key={src2} style={{ display: 'inline-flex', alignItems: 'center', height: 34, padding: '0 10px', borderRadius: 10, background: C.surface, border: `1px solid ${C.lgLine}` }}>
+          <span key={src2} style={{ display: 'inline-flex', alignItems: 'center', height: 34, padding: '0 10px', borderRadius: 10, background: C.surface }}>
             <img src={src2} alt={name ?? ''} style={{ height: 24, width: 'auto' }} />
           </span>
         ))}
