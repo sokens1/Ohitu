@@ -3,7 +3,7 @@ import { Eye, EyeOff, ExternalLink, ChevronDown, ArrowLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { useRBAC } from '@/hooks/useRBAC';
-import ElectionResults from './ElectionResults';
+import PublicResults from './public/PublicResults';
 
 interface ElectionOption {
   id: string;
@@ -116,7 +116,7 @@ const AdminPublicPreview: React.FC = () => {
 
       {/* Contenu : page publique */}
       {selectedId && !loading ? (
-        <ElectionResults
+        <PublicResults
           key={selectedId}
           isAdminPreview={true}
           electionIdOverride={selectedId}

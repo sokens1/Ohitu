@@ -8,7 +8,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "./contexts/AuthContext";
 import { NotificationProvider } from "./contexts/NotificationContext";
 import PublicHomePage from "./pages/PublicHomePage";
-import ElectionResults from "./pages/ElectionResults";
+import PublicResults from "./pages/public/PublicResults";
 import Dashboard from "./pages/Dashboard";
 import DashboardModernSimple from "./pages/DashboardModernSimple";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -18,7 +18,7 @@ import Results from "./pages/Results";
 import CampaignManagement from "./pages/CampaignManagement";
 import OperationDetail from "./pages/OperationDetail";
 import Conversations from "./pages/Conversations";
-import Login from "./pages/Login";
+import PublicHome from "./pages/public/PublicHome";
 import NotFound from "./pages/NotFound";
 import VotingCenters from "./pages/VotingCenters";
 import Voters from "./pages/Voters";
@@ -43,13 +43,12 @@ const App = () => {
         <TooltipProvider>
           <AuthProvider>
             <NotificationProvider>
-              <BrowserRouter>
+              <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                 <Routes>
-                  {/* Page d'accueil désactivée temporairement */}
-                  {/* <Route path="/home" element={<PublicHomePage />} /> */}
-                  <Route path="/" element={<Login />} />
-                  <Route path="/election/:slug/results" element={<ElectionResults />} />
-                  <Route path="/login" element={<Login />} />
+                  {/* Accueil public (refonte) : la connexion s'ouvre en dialogue ; /login l'ouvre d'office */}
+                  <Route path="/" element={<PublicHome />} />
+                  <Route path="/election/:slug/results" element={<PublicResults />} />
+                  <Route path="/login" element={<PublicHome openLogin />} />
                   <Route path="/dashboard" element={<ProtectedRoute><DashboardModernSimple /></ProtectedRoute>} />
                   {/* Tous les rôles authentifiés voient leurs élections — RBAC géré dans ElectionManagementUnified */}
                   <Route path="/elections" element={<ProtectedRoute><ElectionManagementUnified /></ProtectedRoute>} />
