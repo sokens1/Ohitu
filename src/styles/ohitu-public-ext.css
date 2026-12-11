@@ -1,0 +1,89 @@
+/* o'Hitu — compléments écrits à la main pour les écrans publics.
+   Uniquement ce que les maquettes n'expriment pas en CSS (variantes de données, bascule desktop/mobile, a11y).
+   Les valeurs reprennent les tokens de la spec (§2). */
+
+/* Pilule réseau (§2.5, §5.5) — barres via variables */
+.ohp-root .net, .ohp-root .net-light.net { --net-on: #D99A00; --net-off: rgba(217,154,0,.3); }
+.ohp-root .net-light.net { background: #FFF8E6; border: 1px solid #F5DFA0; color: #7A5200; }
+.ohp-root .net-good { background: #ECFDF3; border: 1px solid #BBF0CF; color: #166534; --net-on: #16A34A; --net-off: rgba(22,163,74,.3); }
+.ohp-h .navbar .net { --net-on: #FFD666; --net-off: rgba(255,214,102,.35); }
+.ohp-h .navbar .net-good { background: rgba(74,222,128,.12); border-color: rgba(74,222,128,.32); color: #BBF7D0; --net-on: #86EFAC; --net-off: rgba(134,239,172,.35); }
+.ohp-h .navpill .net { --net-on: #D99A00; --net-off: rgba(217,154,0,.3); }
+.ohp-h .navpill .net-good { background: #ECFDF3; border-color: #BBF0CF; color: #166534; --net-on: #16A34A; --net-off: rgba(22,163,74,.3); }
+
+/* Bascule desktop (≥ 768 px) / mobile (< 768 px) */
+@media (max-width: 767.98px) { .ohp-root .ohp-desk { display: none !important; } }
+@media (min-width: 768px) { .ohp-root .ohp-mob { display: none !important; } }
+
+/* Le hero suit la hauteur réelle de la fenêtre pour le collant (Main.html : top: min(12px, 100vh − 852px)) */
+.ohp-h .ohp-hero-sticky { top: min(12px, calc(100vh - 852px)); }
+@media (max-width: 767.98px) { .ohp-h .ohp-hero-sticky { top: min(8px, calc(100vh - 1028px)); } }
+
+/* Carrousel : scrollbar masquée (piste mobile) déjà gérée par .track ; idem rangées défilantes */
+.ohp-root .ohp-noscroll { scrollbar-width: none; -ms-overflow-style: none; }
+.ohp-root .ohp-noscroll::-webkit-scrollbar { display: none; }
+
+/* Champs : placeholder clair (§3.4) */
+.ohp-h .field input::placeholder { color: #5B6785; }
+.ohp-h .field input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+/* Retouches demandées : sections pleine largeur, hero sans rétrécissement latéral, navbar escamotable */
+.ohp-h .ohp-hero-sticky { top: min(0px, calc(100vh - 840px)); }
+@media (max-width: 767.98px) { .ohp-h .ohp-hero-sticky { top: min(0px, calc(100vh - 1020px)); } }
+@keyframes ohh-heroOut { to { filter: brightness(.55); } }
+.ohp-h .ohp-nav { transition: background .35s, box-shadow .35s, color .35s, transform .35s cubic-bezier(.2,.8,.2,1), top .35s, left .35s, right .35s, height .35s, opacity .25s; }
+@media (min-width: 768px) { .ohp-h .ohp-nav { transform: translateX(-50%); } .ohp-h .ohp-nav.ohp-nav-hidden { transform: translate(-50%, calc(-100% - 32px)); } }
+@media (max-width: 767.98px) { .ohp-h .ohp-nav.ohp-nav-hidden { transform: translateY(calc(-100% - 24px)); } }
+.ohp-h .ohp-nav.ohp-nav-hidden { opacity: 0; pointer-events: none; }
+.ohp-h .ohp-nav:focus-within { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
+@media (max-width: 767.98px) { .ohp-h .ohp-nav:focus-within { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ohp-h .ohp-nav { transition: background .2s, opacity .2s; } }
+@keyframes ohh-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Page résultats & fiche syndicat — compléments non couverts par reference/css (ResultatsMobile.html, FicheMobile.html) */
+.ohp-r .skel { background: linear-gradient(100deg, #E9EEF7 30%, #F6F8FC 50%, #E9EEF7 70%); background-size: 200% 100%; animation: ohh-shimmer 1.2s ease-in-out infinite; border: 1px solid #E4E9F3; }
+.ohp-r .tap { transition: transform .15s; }
+.ohp-r .tap:active { transform: scale(.98); }
+.ohp-r .seg { border: 0; }
+.ohp-r .sel:disabled { opacity: 1; color: #0B1533; }
+.ohp-r select.sel { line-height: normal; }
+@keyframes ohr-fadeUpM { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (max-width: 767.98px) {
+  .ohp-r .card { box-shadow: 0 1px 2px rgba(11,21,51,.04), 0 18px 36px -26px rgba(11,31,92,.25); }
+  .ohp-r .fu { animation: ohr-fadeUpM .7s cubic-bezier(.2,.7,.2,1) both; }
+  .ohp-r .d1 { animation-delay: .08s; } .ohp-r .d2 { animation-delay: .16s; } .ohp-r .d3 { animation-delay: .24s; } .ohp-r .d4 { animation-delay: .34s; } .ohp-r .d5 { animation-delay: .44s; }
+}
+@keyframes ohf-sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes ohf-fadeUpM { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ohp-f .sh { animation: ohf-sheetUp .6s .05s cubic-bezier(.16,.84,.3,1) both; }
+@media (max-width: 767.98px) {
+  .ohp-f .bd { animation-duration: .35s; }
+  .ohp-f .fu { animation: ohf-fadeUpM .5s cubic-bezier(.2,.7,.2,1) both; }
+  .ohp-f .d1 { animation-delay: .35s; } .ohp-f .d2 { animation-delay: .45s; } .ohp-f .d3 { animation-delay: .55s; }
+}
+.ohp-f [role="tablist"]::-webkit-scrollbar { height: 6px; }
+@media (prefers-reduced-motion: reduce) { .ohp-r *, .ohp-f * { animation: none !important; transition: none !important; } }
+
+/* Connexion — thème clair (remplace le thème sombre de la maquette, à la demande) */
+.ohp-h .lgfield{background:#F7F9FD;border:1.5px solid #D5DDEE}
+.ohp-h .lgfield:hover{border-color:#B4C1DE}
+.ohp-h .lgfield:focus-within{background:#fff;border-color:#1F46C8;box-shadow:0 0 0 4px rgba(31,70,200,.14)}
+.ohp-h .lgfield input{color:#0B1533;caret-color:#1F46C8}
+.ohp-h .lgfield input::placeholder{color:#7A86A8}
+.ohp-h .lgfield input:-webkit-autofill,
+.ohp-h .lgfield input:-webkit-autofill:hover,
+.ohp-h .lgfield input:-webkit-autofill:focus{
+  -webkit-box-shadow:0 0 0 1000px #F7F9FD inset;box-shadow:0 0 0 1000px #F7F9FD inset;
+  -webkit-text-fill-color:#0B1533;caret-color:#1F46C8;transition:background-color 9999s ease-out 0s}
+.ohp-h .lgfield input:autofill{box-shadow:0 0 0 1000px #F7F9FD inset;-webkit-text-fill-color:#0B1533}
+.ohp-h .lgbtn{background:#1F46C8;color:#fff;box-shadow:0 10px 24px -10px rgba(31,70,200,.55)}
+.ohp-h .lgbtn:hover{background:#163BB0}
+.ohp-h .lgbtn:focus-visible{outline:3px solid rgba(31,70,200,.35);outline-offset:3px}
+.ohp-h .lgghost{background:#fff;color:#1B2647;border:1px solid #D5DDEE}
+.ohp-h .lgghost:hover{background:#F4F7FE;border-color:#B4C1DE}
+.ohp-h .lglink{color:#1F46C8}
+.ohp-h .lglink:hover{color:#163BB0}
+.ohp-h .lgeye{color:#5B6785}
+.ohp-h .lgeye:hover{background:#EAF0FD;color:#1F46C8}
+.ohp-h .lgx{background:#fff;color:#1B2647;border:1px solid #D5DDEE;box-shadow:0 6px 16px -6px rgba(11,21,51,.25);z-index:5!important}
+.ohp-h .lgx:hover{background:#F4F7FE;border-color:#B4C1DE;color:#0B1533}

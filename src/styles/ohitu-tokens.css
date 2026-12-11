@@ -1,0 +1,69 @@
+/* ===== o'Hitu — design tokens des écrans publics (DESIGN_SPEC §2) ===== */
+:root {
+  /* 2.1 Marque & neutres */
+  --ohp-navy-900: #0B1F5C;
+  --ohp-ink: #0B1533;
+  --ohp-blue-600: #1F46C8;
+  --ohp-blue-700: #163BB0;
+  --ohp-blue-glow: #305EFF;
+  --ohp-green-400: #4ADE80;
+  --ohp-green-300: #86EFAC;
+  --ohp-green-600: #16A34A;
+  --ohp-green-700: #15803D;
+  --ohp-green-900: #052E16;
+  --ohp-bg: #F5F7FC;
+  --ohp-bg-frame: #E6ECF8;
+  --ohp-surface: #FFFFFF;
+  --ohp-surface-2: #F7F9FD;
+  --ohp-surface-2b: #F8FAFD;
+  --ohp-line: #E4E9F3;
+  --ohp-line-2: #EDF0F6;
+  --ohp-line-2b: #E6EBF5;
+  --ohp-field-border: #D9DFEC;
+  --ohp-field-border-hover: #B8C2D8;
+  --ohp-text-2: #3D4A6B;
+  --ohp-text-3: #5B6785;
+  --ohp-tint-blue: #EEF2FF;
+  --ohp-track: #EEF2FA;
+
+  /* 2.4 Gagnant / or */
+  --ohp-gold: #F5B400;
+  --ohp-gold-bg: #FEF3C7;
+  --ohp-gold-text: #7A4F00;
+  --ohp-gold-border: #F5C842;
+
+  /* 2.5 Alertes */
+  --ohp-warn-bg: #FFF8E6;
+  --ohp-warn-border: #F5DFA0;
+  --ohp-warn-text: #5B4300;
+  --ohp-warn-icon: #B07A00;
+  --ohp-error-dark: #FCA5A5;
+  --ohp-error: #DC2626;
+
+  /* 2.6 Connexion (thème sombre) */
+  --ohp-lg-bg: #070B1D;
+  --ohp-lg-panel: #0A1130;
+  --ohp-lg-field: #0E1533;
+  --ohp-lg-field-border: #2A3563;
+  --ohp-lg-text-2: #A9B4D6;
+  --ohp-lg-text-3: #8C97BE;
+  --ohp-lg-placeholder: #7F8BB3;
+
+  /* 2.7 Typographie */
+  --ohp-font-display: 'Plus Jakarta Sans', Inter, sans-serif;
+  --ohp-font-ui: Inter, system-ui, sans-serif;
+
+  /* 2.9 Mouvement */
+  --ohp-ease: cubic-bezier(.2,.7,.2,1);
+  --ohp-ease-sheet: cubic-bezier(.16,.84,.3,1);
+  --ohp-ease-sheet-out: cubic-bezier(.5,0,.75,0);
+  --ohp-ease-wipe: cubic-bezier(.7,0,.2,1);
+}
+
+/* Racine commune : neutralise le line-height de Tailwind (les maquettes sont en « normal »). */
+.ohp-root { font-family: var(--ohp-font-ui); line-height: normal; color: var(--ohp-ink); -webkit-font-smoothing: antialiased; }
+.ohp-root img, .ohp-root svg { display: inline-block; max-width: none; }
+.ohp-root img { height: auto; }
+.ohp-root button { color: inherit; }
+.ohp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ohp-root *:focus-visible { outline: 3px solid var(--ohp-blue-600); outline-offset: 3px; }

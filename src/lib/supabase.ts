@@ -4,14 +4,6 @@ import { createClient } from '@supabase/supabase-js'
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
-// Debug pour voir les variables d'environnement
-console.log('🔍 Debug Supabase:')
-console.log('VITE_SUPABASE_URL:', import.meta.env.VITE_SUPABASE_URL)
-console.log('VITE_SUPABASE_ANON_KEY length:', import.meta.env.VITE_SUPABASE_ANON_KEY?.length)
-console.log('VITE_SUPABASE_ANON_KEY starts with eyJ:', import.meta.env.VITE_SUPABASE_ANON_KEY?.startsWith('eyJ'))
-console.log('supabaseUrl final:', supabaseUrl)
-console.log('supabaseAnonKey final length:', supabaseAnonKey?.length)
-
 // Validation des variables
 if (!supabaseUrl) {
   throw new Error('❌ SUPABASE_URL is required')
@@ -22,12 +14,6 @@ if (!supabaseAnonKey) {
 if (!supabaseAnonKey.startsWith('eyJ')) {
   throw new Error('❌ SUPABASE_ANON_KEY format is invalid')
 }
-
-// Debug final avant création du client
-console.log('🚀 Création du client Supabase...')
-console.log('URL:', supabaseUrl)
-console.log('Key (premiers 20 chars):', supabaseAnonKey.substring(0, 20) + '...')
-console.log('Key (derniers 20 chars):', '...' + supabaseAnonKey.substring(supabaseAnonKey.length - 20))
 
 // Créer le client avec une syntaxe plus explicite
 let supabaseClient

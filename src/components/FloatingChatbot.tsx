@@ -31,7 +31,15 @@ const FAQ = [
 
 const WELCOME = "Bonjour 👋 Je suis l'assistant o'Hitu. Je peux répondre à vos questions sur la plateforme et les résultats électoraux. Comment puis-je vous aider ?";
 
-const FloatingChatbot: React.FC = () => {
+interface FloatingChatbotProps {
+  /** Bouton d'ouverture personnalisé (écrans publics). Par défaut : bouton rond historique. */
+  trigger?: (args: { open: boolean; toggle: () => void }) => React.ReactNode;
+  /** Classe/style du conteneur fixe (par défaut : bas droite, 16 px). */
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+const FloatingChatbot: React.FC<FloatingChatbotProps> = ({ trigger, className, style }) => {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([{ from: 'bot', text: WELCOME }]);
   const [input, setInput] = useState('');
@@ -67,7 +75,7 @@ const FloatingChatbot: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end">
+    <div className={className ?? 'fixed bottom-4 right-4 z-50 flex flex-col items-end'} style={style}>
       {open && (
         <div className="mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-fade-in">
           {/* Header */}
@@ -144,7 +152,7 @@ const FloatingChatbot: React.FC = () => {
       )}
 
       {/* Toggle button */}
-      <button
+      {trigger ? trigger({ open, toggle: () => setOpen(v => !v) }) : <button
         onClick={() => setOpen(v => !v)}
         className="w-12 h-12 bg-gov-blue text-white rounded-full shadow-lg hover:bg-blue-700 transition-all hover:scale-110 flex items-center justify-center relative"
         aria-label="Ouvrir l'assistant"
@@ -153,7 +161,7 @@ const FloatingChatbot: React.FC = () => {
         {!open && (
           <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-green-400 rounded-full border-2 border-white" />
         )}
-      </button>
+      </button>}
     </div>
   );
 };
